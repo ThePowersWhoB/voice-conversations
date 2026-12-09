@@ -1,15 +1,21 @@
-# voice-conversations
+# voice-conversations — Two-Way Voice for Remote Chats
 
-Two-way voice for remote chats. Turn your text into an audio voice note the user can play on WhatsApp, Telegram, or a phone, and turn their voice notes or audio files back into text. Handles ogg/opus, wav, and mp3 with no ffmpeg. Works offline as a fallback.
+**voice-conversations** gives DeepSeek Harness agents a voice that travels. Users can hear the agent and the agent can hear them, even when the user is not sitting at this machine — via WhatsApp, Telegram, or mobile.
 
-## What it does
+## The Problem
 
-`voice-conversations` is a DeepSeek Harness skill that gives agents a voice for remote users. It wraps two capabilities:
+AI agents are trapped at the desk. Remote users on WhatsApp, Telegram, or mobile cannot have a natural two-way conversation with an agent. Sending text back and forth is slow, and there's no way to send a voice note and receive a spoken response.
 
-- **`speak.py`** — text-to-speech synthesis via Edge TTS (online, best quality) with local Supertonic fallback when the network is unavailable. Outputs ogg/opus voice notes (playable as WhatsApp/Telegram voice bubbles).
-- **`transcribe.py`** — audio transcription via Whisper. Turns incoming voice notes or audio files into text so the agent can read and answer.
+## The Solution
 
-## How it works
+`voice-conversations` wraps two capabilities:
+
+| Capability | What it does |
+|------------|-------------|
+| **`speak.py`** | Text-to-speech synthesis via Edge TTS (online, best quality) with local Supertonic fallback. Outputs ogg/opus voice notes — playable as WhatsApp/Telegram voice bubbles. |
+| **`transcribe.py`** | Speech-to-text via Whisper. Turns incoming voice notes or audio files into text the agent can read. |
+
+### Flow
 
 ```
 user sends voice note (WhatsApp/Telegram)
@@ -23,54 +29,24 @@ speak.py → Edge TTS / Supertonic → ogg/opus voice note
 agent sends voice note back to user
 ```
 
-## Project layout
+## Getting Started
 
-```
-voice-conversations/
-├── SKILL.md              # Skill definition and usage instructions
-├── speak.py              # TTS voice-note synthesis (Edge + Supertonic fallback)
-├── transcribe.py         # Speech-to-text transcription (Whisper)
-├── listen.py             # Audio capture helper
-├── voicelib.py           # Shared voice I/O library
-├── verify.py             # Verification probe
-├── bootstrap.py          # Environment bootstrap
-├── fallback_probe.py     # Offline TTS probe
-├── m4a_probe.py          # M4A format probe
-├── pyvenv.cfg            # Python virtualenv config
-├── .venv/                # Python virtual environment (gitignored)
-├── scripts/              # Helper scripts
-└── *.ogg, *.wav, *.mp3   # Probe / test audio artifacts (gitignored)
-```
+### Install
 
-## Usage
-
-Set these shell variables once, then run:
-
-**PowerShell (Windows):**
-
-```powershell
+```bash
+# Set these once
 $SKILL_DIR = "<path-to-this-folder>"
 $s  = "$SKILL_DIR\scripts"
 $py = "$SKILL_DIR\.venv\Scripts\python.exe"
 
+# Speak
 & $py "$s\speak.py" "Hello, this is your agent speaking." --voice M1
+
+# Transcribe
 & $py "$s\transcribe.py" "incoming.ogg"
 ```
 
-**Bash (Linux / macOS):**
-
-```bash
-SKILL_DIR="<path-to-this-folder>"
-s="$SKILL_DIR/scripts"
-py="$SKILL_DIR/.venv/bin/python"
-
-python "$s/speak.py" "Hello, this is your agent speaking." --voice M1
-python "$s/transcribe.py" "incoming.ogg"
-```
-
-## Output format
-
-Voice notes are produced as **ogg/opus** by default — this renders as a playable voice bubble in WhatsApp and Telegram. `.wav` and `.mp3` arrive as downloadable files instead.
+Voice notes are produced as **ogg/opus** by default — playable as voice bubbles in WhatsApp and Telegram.
 
 ## License
 
