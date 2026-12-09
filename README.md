@@ -1,6 +1,6 @@
 # voice-conversations — Two-Way Voice for Remote Chats
 
-**voice-conversations** gives DeepSeek Harness agents a voice that travels. Users can hear the agent and the agent can hear them, even when the user is not sitting at this machine — via WhatsApp, Telegram, or mobile.
+**voice-conversations** gives AI agents a voice that travels. Users can hear the agent and the agent can hear them, even when the user is not sitting at this machine — via WhatsApp, Telegram, or mobile.
 
 ## The Problem
 
